@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "Template for %USERPROFILE%\\.claude\\settings.json on the Windows dev workstation. Allowlist covers safe read-only ops + routine deploy. Asklist forces approval for any destructive or shared-state action. The PreToolUse hook adds a regex-based safety net.",
+
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git push:*)",
+      "Bash(git branch*)",
+      "Bash(git checkout*)",
+      "Bash(git restore*)",
+      "Bash(git stash*)",
+      "Bash(git remote -v)",
+      "Bash(npm install)",
+      "Bash(npm ci)",
+      "Bash(npm run *)",
+      "Bash(npm test*)",
+      "Bash(npm view*)",
+      "Bash(npx *)",
+      "Bash(yarn *)",
+      "Bash(pnpm *)",
+      "Bash(node *)",
+      "Bash(python *)",
+      "Bash(pip install*)",
+      "Bash(docker ps*)",
+      "Bash(docker logs*)",
+      "Bash(docker inspect*)",
+      "Bash(docker compose ps*)",
+      "Bash(docker compose logs*)",
+      "Bash(docker compose pull*)",
+      "Bash(docker compose up -d*)",
+      "Bash(docker exec * psql*)",
+      "Bash(gcloud compute instances list*)",
+      "Bash(gcloud compute instances describe*)",
+      "Bash(gcloud compute instances get-serial-port-output*)",
+      "Bash(gcloud compute disks list*)",
+      "Bash(gcloud compute disks describe*)",
+      "Bash(gcloud compute disks snapshot*)",
+      "Bash(gcloud compute snapshots list*)",
+      "Bash(gcloud compute firewall-rules list*)",
+      "Bash(gcloud compute firewall-rules describe*)",
+      "Bash(gcloud logging read*)",
+      "Bash(gcloud monitoring*)",
+      "Bash(gcloud config list*)",
+      "Bash(gcloud auth list*)",
+      "Bash(gsutil ls*)",
+      "Bash(gsutil cp:*)",
+      "Bash(terraform fmt*)",
+      "Bash(terraform validate*)",
+      "Bash(terraform plan*)",
+      "Bash(terraform show*)",
+      "Bash(terraform state list*)",
+      "Bash(terraform state show*)",
+      "Bash(ssh claude-admin@*:df *)",
+      "Bash(ssh claude-admin@*:free *)",
+      "Bash(ssh claude-admin@*:uptime)",
+      "Bash(ssh claude-admin@*:docker ps*)",
+      "Bash(ssh claude-admin@*:docker logs*)",
+      "Bash(ssh claude-admin@*:journalctl *)",
+      "Bash(ssh claude-admin@*:systemctl status *)",
+      "Bash(ssh claude-admin@*:git pull*)",
+      "Bash(ssh claude-admin@*:docker compose pull*)",
+      "Bash(ssh claude-admin@*:docker compose up -d*)",
+      "Read(*)",
+      "Edit(*)",
+      "Write(*)"
+    ],
+
+    "ask": [
+      "Bash(rm *)",
+      "Bash(Remove-Item *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(npm publish*)",
+      "Bash(docker compose down*)",
+      "Bash(docker volume rm*)",
+      "Bash(docker system prune*)",
+      "Bash(gcloud compute instances delete*)",
+      "Bash(gcloud compute instances stop*)",
+      "Bash(gcloud compute instances reset*)",
+      "Bash(gcloud compute instances set-machine-type*)",
+      "Bash(gcloud compute disks delete*)",
+      "Bash(gcloud compute firewall-rules create*)",
+      "Bash(gcloud compute firewall-rules delete*)",
+      "Bash(gcloud compute firewall-rules update*)",
+      "Bash(gcloud dns *)",
+      "Bash(gcloud iam *)",
+      "Bash(gcloud projects *)",
+      "Bash(gcloud billing *)",
+      "Bash(gcloud services enable *)",
+      "Bash(gcloud services disable *)",
+      "Bash(gsutil rm*)",
+      "Bash(gsutil rb*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(ssh claude-admin@*:sudo *)",
+      "Bash(ssh claude-admin@*:rm *)",
+      "Bash(ssh claude-admin@*:psql *DROP*)",
+      "Bash(ssh claude-admin@*:psql *TRUNCATE*)"
+    ],
+
+    "deny": [
+      "Bash(format *)",
+      "Bash(diskpart*)",
+      "Bash(shutdown /s*)",
+      "Bash(:(){ :|:& };:)",
+      "Read(.env)",
+      "Read(**/credentials.json)",
+      "Read(**/claude-operator.json)",
+      "Read(**/id_ed25519)",
+      "Read(**/id_rsa)"
+    ]
+  },
+
+  "env": {
+    "GOOGLE_APPLICATION_CREDENTIALS": "%USERPROFILE%\\.config\\gcloud\\claude-operator.json"
+  },
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -File %USERPROFILE%\\.claude\\hooks\\pretool-guard.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}
