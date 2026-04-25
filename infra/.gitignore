@@ -1,0 +1,9 @@
+# Never commit local secrets
+windows/rag-stack/.env
+**/credentials.json
+**/claude-operator.json
+**/*.key
+**/id_ed25519*
+
+# Override root .gitignore for our schema file (root ignores *.sql for Strapi DB dumps)
+!windows/rag-stack/init.sql
